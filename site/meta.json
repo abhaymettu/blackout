@@ -1,0 +1,36 @@
+{
+  "kind": "project",
+  "title": "Blackout",
+  "gist": "An agent rollout that tests its work on the CPU has to stop after every attempt. Blackout keeps the model, the tests and the feedback on one GPU, so a whole batch of agents finishes even while the process that launched it is frozen.",
+  "summary": "Runs a full batch of multi-turn, test-verified agent trajectories on one GPU from a single graph launch and returns them ready for a trainer.",
+  "repo": "https://github.com/abhaymettu/blackout",
+  "hero_image": {
+    "light": "docs/suspension.svg",
+    "alt": "Timeline of a recorded A100 run. Linux stops all 16 launcher threads at 0.19 seconds. The GPU works through four attempts, reaching 0, 121, 510 and 563 solved agents, and finishes at 4.06 seconds, just before the launcher resumes."
+  },
+  "headline_numbers": [
+    {
+      "label": "throughput of 1,024-agent batches on an A100, against the same GPU policy tested by Wasmtime on 12 CPU threads",
+      "value": "7.34×",
+      "command": "python3 tools/published.py"
+    },
+    {
+      "label": "p95 time for a warm batch of 1,024 trajectories on an A100",
+      "value": "4.09 s",
+      "command": "python3 tools/published.py"
+    },
+    {
+      "label": "agents solved while every launcher thread was stopped, one recorded batch of 1,024",
+      "value": "563",
+      "command": "python3 tools/show.py --recording results/a100"
+    }
+  ],
+  "site": {
+    "eyebrow": "CUDA Graph · 1,024 agents · Wasmtime-checked · MIT",
+    "blurb": "Can a batch of agents finish its work with nobody at the controls? Blackout launches 1,024 of them on one GPU, then Linux freezes the launcher. They write programs, test them, read the results and try again until all four attempts are done, 7.34× faster on an A100 than with tests on 12 CPU threads.",
+    "line": "A GPU batch of agents that outlives its frozen launcher",
+    "field": "ml",
+    "group": "ml",
+    "home": "reports"
+  }
+}

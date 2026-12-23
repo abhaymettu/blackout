@@ -1,0 +1,32 @@
+[
+  {
+    "stage": "verifier",
+    "exit": 0,
+    "seconds": 5.410104537999985
+  },
+  {
+    "stage": "model",
+    "exit": 0,
+    "seconds": 17.085013556000007
+  },
+  {
+    "stage": "stop",
+    "exit": 0,
+    "seconds": 129.859591312
+  },
+  {
+    "stage": "sensitivity",
+    "exit": 0,
+    "seconds": 25.293021836000037
+  },
+  {
+    "stage": "panel",
+    "exit": 0,
+    "seconds": 811.1367326
+  },
+  {
+    "stage": "other",
+    "exit": 1,
+    "seconds": 286.8879261310001
+  }
+]

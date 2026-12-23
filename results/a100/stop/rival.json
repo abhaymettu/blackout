@@ -1,0 +1,25 @@
+{
+  "seconds": 19.706366254999978,
+  "solved_by_turn": [
+    0,
+    190,
+    676,
+    54
+  ],
+  "exhausted": 104,
+  "attempts": 3040,
+  "contradiction": {
+    "required": [
+      [
+        0,
+        30308885
+      ],
+      [
+        0,
+        30308884
+      ]
+    ],
+    "attempts": 4,
+    "first": -1
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "device": "NVIDIA L4",
+  "cc": [
+    8,
+    9
+  ],
+  "cpu": 12,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cpu_limit": "max 100000",
+  "rayon": "12",
+  "memory": 23659151360,
+  "kv_bytes": 2202009600,
+  "positions": 175,
+  "gpu": "name, uuid, driver_version, memory.total [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], power.limit [W]\nNVIDIA L4, GPU-2e11ce95-1db8-a9b8-a4f9-8618abd9a190, 580.82.07, 23034 MiB, 1440 MHz, 6251 MHz, 72.00 W\n",
+  "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:58:59_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0\n",
+  "kind": 23,
+  "witness": false,
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "n": 1024,
+  "bits": 24,
+  "model": "f9523886352217ded3aeeef552b381af79d568c6d49a4b9e423288cea56b0a44",
+  "turns": 4,
+  "temp": 0.65,
+  "topologies": {
+    "resident": {
+      "nodes": 26000,
+      "kernels": 26000,
+      "memsets": 0
+    },
+    "policy0": {
+      "nodes": 6496,
+      "kernels": 6496,
+      "memsets": 0
+    },
+    "env0": {
+      "nodes": 4,
+      "kernels": 4,
+      "memsets": 0
+    },
+    "policy1": {
+      "nodes": 6496,
+      "kernels": 6496,
+      "memsets": 0
+    },
+    "env1": {
+      "nodes": 4,
+      "kernels": 4,
+      "memsets": 0
+    },
+    "policy2": {
+      "nodes": 6496,
+      "kernels": 6496,
+      "memsets": 0
+    },
+    "env2": {
+      "nodes": 4,
+      "kernels": 4,
+      "memsets": 0
+    },
+    "policy3": {
+      "nodes": 6496,
+      "kernels": 6496,
+      "memsets": 0
+    },
+    "env3": {
+      "nodes": 4,
+      "kernels": 4,
+      "memsets": 0
+    }
+  },
+  "cold_s": 38.66556446599998,
+  "peak_bytes": 6861308928,
+  "seeds": [
+    13039942391404064678,
+    632080504986959321,
+    4298290095896992737,
+    34288901150501198,
+    10973215937757781735,
+    15277586449349482070,
+    481379382997312545,
+    17575298129803547479,
+    13454226155761749841,
+    15543958924185963654,
+    933032659222288597,
+    12864237434846772219,
+    16464095984954277131,
+    14039131605278713133,
+    15936533701527025312,
+    6338925731941584024,
+    1043277913519491237,
+    3045171186174903610,
+    14022090960495808751,
+    11059084716587594172
+  ],
+  "panel": false,
+  "host_warmup_s": 41.01680980900005,
+  "profile": {
+    "policy_ms": [
+      4004.4248046875,
+      3756.55517578125,
+      3747.880859375,
+      3605.91455078125
+    ],
+    "verify_and_feedback_ms": [
+      131.3976287841797,
+      130.17088317871094,
+      115.3628158569336,
+      73.36345672607422
+    ]
+  },
+  "setup_s": 95.43801332800012
+}

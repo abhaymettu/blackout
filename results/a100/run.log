@@ -1,0 +1,138 @@
+STAGE verifier
+boundary 12 [4096, 4294967295, 0, 0]
+GPU vs Wasmtime exact 1024 12
+boundary 24 [16777216, 4294967295, 0, 0]
+GPU vs Wasmtime exact 96 24
+boundary 27 [67108864, 67108864, 1747544125, 2284415037]
+GPU vs Wasmtime exact 96 27
+STAGE model
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+HF 0.13289837539196014 0.3034515380859375 [2, 2, 3, 0] [2, 2, 3, 0]
+HF 0.11465779691934586 0.2660388946533203 [2, 2, 3, 0] [2, 2, 3, 0]
+init 16 12
+captured 4.175693927999987 {'resident': {'nodes': 28672, 'kernels': 28672, 'memsets': 0}, 'policy0': {'nodes': 7009, 'kernels': 7009, 'memsets': 0}, 'env0': {'nodes': 3, 'kernels': 3, 'memsets': 0}, 'policy1': {'nodes': 7033, 'kernels': 7033, 'memsets': 0}, 'env1': {'nodes': 3, 'kernels': 3, 'memsets': 0}, 'policy2': {'nodes': 7033, 'kernels': 7033, 'memsets': 0}, 'env2': {'nodes': 3, 'kernels': 3, 'memsets': 0}, 'policy3': {'nodes': 7585, 'kernels': 7585, 'memsets': 0}, 'env3': {'nodes': 3, 'kernels': 3, 'memsets': 0}} 2017410560
+resident 0.1851799589999814 [16  0  0  0  0]
+task +97*26-64*82+76^42*12-76 *83^10-64*82+76-78-85-76 got ['+97*26-64*82+76^42-78-85', '+97*26-64*82+76^42-78-85', '+97*26-64*82+76^42-78-85', '+97*26-64*82+76^42-78-85']
+task +34+29+39-50^17-34*24^72 +34+29^52+53^17+54+43^72 got ['+34+29+39-53+54+43-39^52', '+34+29+39-50^52-34*24^72', '+34+29+39-50^52-34*24^72', '+34+29+39-50^52-34*24^72']
+task *84-75-77^34*84^11+50^33 *84+28*86^34*84*56-79^33 got ['^34*84^34*84^11+50^33*56', '^34*84^34*84^11+50^33*56', '^34*84^34*84^11+50^33*56', '^34*84^34*84^11+50^33*56']
+task *13*79*42^79-59^70+58+60 *13-70+74^79-59-20-30+60 got ['*13*79*42^79-59^70+58+60', '*13*79*42^79-59^70+58+60', '*13*79*42^79-59^70+58+60', '*13*79*42^79-59^70+58+60']
+stepped equal 0.185949131000001 {'lane': 0, 'field': 'expected low nibble', 'before': 16, 'after': 15, 'max_logit_change': 0.06525039672851562}
+STAGE stop
+DEVICE _CudaDeviceProperties(name='NVIDIA A100-SXM4-80GB', major=8, minor=0, total_memory=81152MB, multi_processor_count=108, uuid=85154190-fa3d-78db-600c-b49602498e12, pci_bus_id=0, pci_device_id=5, pci_domain_id=0, L2_cache_size=40MB) 2.14.1+cu130 13.0
+capture {'resident': {'nodes': 26005, 'kernels': 26005, 'memsets': 0}, 'policy0': {'nodes': 6496, 'kernels': 6496, 'memsets': 0}, 'env0': {'nodes': 5, 'kernels': 5, 'memsets': 0}, 'policy1': {'nodes': 6496, 'kernels': 6496, 'memsets': 0}, 'env1': {'nodes': 5, 'kernels': 5, 'memsets': 0}, 'policy2': {'nodes': 6496, 'kernels': 6496, 'memsets': 0}, 'env2': {'nodes': 5, 'kernels': 5, 'memsets': 0}, 'policy3': {'nodes': 6496, 'kernels': 6496, 'memsets': 0}, 'env3': {'nodes': 5, 'kernels': 5, 'memsets': 0}}
+PROFILE {'policy_ms': [980.1615600585938, 899.5502319335938, 896.11572265625, 885.6790771484375], 'verify_and_feedback_ms': [67.78368377685547, 67.89222717285156, 59.37254333496094, 35.59423828125]}
+SETUP 15.013002505999992 6861308928
+READY    1024 agents, launcher PID 888
+STOPPED  all 16 threads, graph pending, no completed turns
+GPU      turn 1  solved 0  failed 1024  elapsed 1.209s
+GPU      turn 2  solved 121  failed 903  elapsed 2.178s
+GPU      turn 3  solved 510  failed 514  elapsed 3.135s
+COMPLETE 563 solved, 461 exhausted, launcher still stopped
+TIME 12161 resident 4.060080158999995
+DEMO 6 broken *60-33*12-58*89+72*19-86
+turn 1 +60^60-60*60*89-89+89*89 FAIL x=0 expected 3812450289 got 165007818
+turn 2 *10^29-30*10*89-97+21*10 FAIL x=0 expected 3812450289 got 3374992970
+turn 3 *10^29-30*66*89-97+21*14 FAIL x=1 expected 3815409713 got 3815739729
+turn 4 *60^29-30*66*89-97+21*14 PASS
+TIME 12161 host 29.658428098
+repair 0 old ^18^89*64^28*32^84-43^88 [['^18+18+18+18*32*32+32*32', [0, 0, 3867869538, 1253380]], ['^18+24+35+45*32*32+64*32', [0, 0, 3867869538, 2260998]], ['^18+24+35+45*32*45+64*11', [16777216, 4294967295, 0, 0]]]
+TRIAL {"seed": 12161, "order": ["resident", "host"], "resident": 4.060080158999995, "host": 29.658428098, "stepped": 4.082957870999962, "solved_by_turn": [0, 121, 389, 53], "exhausted": 461, "attempts": 3465, "same_as_previous": 182, "intervention": {"lane": 0, "field": "expected low nibble", "before": 17, "after": 15, "max_logit_change": 0.01984882354736328}, "feedback_control": {"seed": 12161, "changed_lanes": 1024, "compared_lanes": 1024, "only_real": 563, "only_control": 0, "both": 0, "neither": 461}, "equal": true}
+USDT:2026-12-22 19:53:37 888:888 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-12-22 19:53:41 888:888 SyncActivityProfilerHandler.cpp:46] profiler_stop
+trace ['cudaGraphLaunch'] []
+RIVAL {'seconds': 19.706366254999978, 'solved_by_turn': [0, 190, 676, 54], 'exhausted': 104, 'attempts': 3040, 'contradiction': {'required': [(0, 30308885), (0, 30308884)], 'attempts': 4, 'first': -1}}
+STOP {"pid": 888, "n": 1024, "supervisor": 878, "start_ns": 275315460986, "stop_ns": 275505597631, "threads_at_stop": 16, "at_stop": [1, [[1797969139949075456, 0, 0]]], "ipc_pending": true, "samples": [[276524124083, 2, [1797969140967237632, 0, 1024]], [277493368618, 3, [1797969141936455680, 121, 903]], [278450602151, 4, [1797969142894206976, 510, 514]]], "ipc_complete_ns": 279371598511, "threads_at_completion": 16, "completed": [5, [[1797969139949075456, 0, 0], [1797969140967237632, 0, 1024], [1797969141936455680, 121, 903], [1797969142894206976, 510, 514], [1797969143815372800, 563, 461]]], "verified": true, "resume_ns": 279372651175}
+STAGE sensitivity
+DEVICE _CudaDeviceProperties(name='NVIDIA A100-SXM4-80GB', major=8, minor=0, total_memory=81152MB, multi_processor_count=108, uuid=85154190-fa3d-78db-600c-b49602498e12, pci_bus_id=0, pci_device_id=5, pci_domain_id=0, L2_cache_size=40MB) 2.14.1+cu130 13.0
+capture {'resident': {'nodes': 26000, 'kernels': 26000, 'memsets': 0}, 'policy0': {'nodes': 6496, 'kernels': 6496, 'memsets': 0}, 'env0': {'nodes': 4, 'kernels': 4, 'memsets': 0}, 'policy1': {'nodes': 6496, 'kernels': 6496, 'memsets': 0}, 'env1': {'nodes': 4, 'kernels': 4, 'memsets': 0}, 'policy2': {'nodes': 6496, 'kernels': 6496, 'memsets': 0}, 'env2': {'nodes': 4, 'kernels': 4, 'memsets': 0}, 'policy3': {'nodes': 6496, 'kernels': 6496, 'memsets': 0}, 'env3': {'nodes': 4, 'kernels': 4, 'memsets': 0}}
+PROFILE {'policy_ms': [954.3004150390625, 905.7146606445312, 901.83984375, 890.90966796875], 'verify_and_feedback_ms': [0.18534399569034576, 0.17203199863433838, 0.1515520066022873, 0.11468800157308578]}
+SETUP 14.488111481999965 6844924928
+TIME 12162 resident 3.8481981759999826
+TIME 12162 host 5.127129614000012
+repair 1 old +74-57-43-79*80+71-62-23 [['+74*74^74*74*80^80*80^80', [0, 0, 1328272217, 523370548]], ['+74*74^65*74*80^55*74^90', [0, 0, 1328272217, 1013613185]], ['+74*18^65*25*80^55*46^90', [0, 0, 1328272217, 2651689817]], ['+74*82^65*25*80^55*46^90', [4096, 4294967295, 0, 0]]]
+TRIAL {"seed": 12162, "order": ["resident", "host"], "resident": 3.8481981759999826, "host": 5.127129614000012, "stepped": 3.8536109259999876, "solved_by_turn": [0, 120, 381, 71], "exhausted": 452, "attempts": 3475, "same_as_previous": 177, "intervention": {"lane": 0, "field": "expected low nibble", "before": 67, "after": 15, "max_logit_change": 0.07033348083496094}, "equal": true}
+STAGE panel
+DEVICE _CudaDeviceProperties(name='NVIDIA A100-SXM4-80GB', major=8, minor=0, total_memory=81152MB, multi_processor_count=108, uuid=85154190-fa3d-78db-600c-b49602498e12, pci_bus_id=0, pci_device_id=5, pci_domain_id=0, L2_cache_size=40MB) 2.14.1+cu130 13.0
+capture {'resident': {'nodes': 26000, 'kernels': 26000, 'memsets': 0}, 'policy0': {'nodes': 6496, 'kernels': 6496, 'memsets': 0}, 'env0': {'nodes': 4, 'kernels': 4, 'memsets': 0}, 'policy1': {'nodes': 6496, 'kernels': 6496, 'memsets': 0}, 'env1': {'nodes': 4, 'kernels': 4, 'memsets': 0}, 'policy2': {'nodes': 6496, 'kernels': 6496, 'memsets': 0}, 'env2': {'nodes': 4, 'kernels': 4, 'memsets': 0}, 'policy3': {'nodes': 6496, 'kernels': 6496, 'memsets': 0}, 'env3': {'nodes': 4, 'kernels': 4, 'memsets': 0}}
+SETUP 15.038893931000018 6861308928
+TIME 16969635316307597817 resident 4.085400493000009
+TIME 16969635316307597817 host 30.231746568999995
+repair 1 old +84^79-33+38-81*59^76*33 [['+84-33^38^81-59+33+84^38', [0, 0, 2202574286, 3885855208]], ['+84-97^48^70-81+63+47^63', [16777216, 4294967295, 0, 0]]]
+TRIAL {"seed": 16969635316307597817, "order": ["resident", "host"], "resident": 4.085400493000009, "host": 30.231746568999995, "stepped": 4.1101321969999844, "solved_by_turn": [0, 112, 364, 62], "exhausted": 486, "attempts": 3508, "same_as_previous": 185, "intervention": {"lane": 0, "field": "expected low nibble", "before": 16, "after": 15, "max_logit_change": 0.06844139099121094}, "feedback_control": {"seed": 16969635316307597817, "changed_lanes": 1024, "compared_lanes": 1024, "only_real": 538, "only_control": 0, "both": 0, "neither": 486}, "equal": true}
+TIME 15220062907687797550 host 29.95650045000002
+TIME 15220062907687797550 resident 4.088708299000018
+repair 0 old +39^77^14^37*11-82+49^76 [['+39+49-49+11*11^11-11+82', [0, 0, 509987565, 1620392937]], ['+39+11-15+95*11^87-73+95', [0, 0, 509987565, 619039469]], ['+39+11-15+95*11^87-73+82', [16777216, 4294967295, 0, 0]]]
+TRIAL {"seed": 15220062907687797550, "order": ["host", "resident"], "host": 29.95650045000002, "resident": 4.088708299000018, "stepped": 4.069807902000093, "solved_by_turn": [0, 107, 398, 54], "exhausted": 465, "attempts": 3484, "same_as_previous": 183, "feedback_control": {"seed": 15220062907687797550, "changed_lanes": 1024, "compared_lanes": 1024, "only_real": 559, "only_control": 0, "both": 0, "neither": 465}, "equal": true}
+TIME 13699496477927573266 resident 4.075272620000078
+TIME 13699496477927573266 host 29.64651643400009
+repair 0 old -41^72^39+46+47+37-31*32 [['-41*41-41^41+47-47+47^47', [0, 0, 2350352530, 2899755529]], ['+10*25-90^22+47-14+85^45', [0, 0, 2350352530, 2887227340]], ['-41*18-90^22+47-14+85^45', [16777216, 4294967295, 0, 0]]]
+TRIAL {"seed": 13699496477927573266, "order": ["resident", "host"], "resident": 4.075272620000078, "host": 29.64651643400009, "stepped": 4.10079964800002, "solved_by_turn": [0, 116, 388, 54], "exhausted": 466, "attempts": 3476, "same_as_previous": 197, "feedback_control": {"seed": 13699496477927573266, "changed_lanes": 1024, "compared_lanes": 1024, "only_real": 558, "only_control": 0, "both": 0, "neither": 466}, "equal": true}
+TIME 1612690937381324373 host 29.30052776900004
+TIME 1612690937381324373 resident 4.072724124000047
+repair 1 old ^19^24^99^54+39*48*64^57 [['^19*48-64+99+39^48+64+99', [0, 0, 3168703186, 3431403270]], ['^19*19-42+13+39^43+70+67', [1, 0, 3168703186, 3168697790]], ['^19*90-42+13+39^43+70+67', [16777216, 4294967295, 0, 0]]]
+TRIAL {"seed": 1612690937381324373, "order": ["host", "resident"], "host": 29.30052776900004, "resident": 4.072724124000047, "stepped": 4.067872942999998, "solved_by_turn": [0, 131, 393, 44], "exhausted": 456, "attempts": 3441, "same_as_previous": 176, "feedback_control": {"seed": 1612690937381324373, "changed_lanes": 1024, "compared_lanes": 1024, "only_real": 568, "only_control": 0, "both": 0, "neither": 456}, "equal": true}
+TIME 73950315057448715 resident 4.078756021999993
+TIME 73950315057448715 host 29.97886436300007
+repair 2 old +81^25^79+78+70*94^26-93 [['+81+78*94^78+70^70+94^70', [0, 0, 671600055, 3138007569]], ['+81+56*10^30+70^56+21^96', [0, 0, 671600055, 671572179]], ['+81+56*10^30+70^56+21^96', [0, 0, 671600055, 671572179]], ['+81+56*94^30+70^56+21^96', [16777216, 4294967295, 0, 0]]]
+TRIAL {"seed": 73950315057448715, "order": ["resident", "host"], "resident": 4.078756021999993, "host": 29.97886436300007, "stepped": 4.099416782999924, "solved_by_turn": [0, 115, 373, 55], "exhausted": 481, "attempts": 3493, "same_as_previous": 187, "feedback_control": {"seed": 73950315057448715, "changed_lanes": 1024, "compared_lanes": 1024, "only_real": 543, "only_control": 0, "both": 0, "neither": 481}, "equal": true}
+TIME 3330317779820332991 host 30.577305247000027
+TIME 3330317779820332991 resident 4.093599539000024
+repair 0 old *64+53+99-38^18+38+66^54 [['*64-38^54*54^18^38-38*38', [0, 0, 1061567840, 1549058037]], ['*64-83^25*10^18^19-35*10', [0, 0, 1061567840, 139641692]], ['*64-83^25*12^18^19-35*69', [16777216, 4294967295, 0, 0]]]
+TRIAL {"seed": 3330317779820332991, "order": ["host", "resident"], "host": 30.577305247000027, "resident": 4.093599539000024, "stepped": 4.081880247000072, "solved_by_turn": [0, 111, 352, 61], "exhausted": 500, "attempts": 3522, "same_as_previous": 194, "feedback_control": {"seed": 3330317779820332991, "changed_lanes": 1024, "compared_lanes": 1024, "only_real": 524, "only_control": 0, "both": 0, "neither": 500}, "equal": true}
+TIME 6757788720643707843 resident 4.082950871999969
+TIME 6757788720643707843 host 29.450430927999946
+repair 0 old -69^52+80+94^28*96-84*20 [['-69+10^10^10^28-10^10^10', [0, 0, 1501494938, 1255577317]], ['-10+50^31^54^28-43^24^44', [0, 0, 1501494938, 1501495182]], ['-69+50^31^54^28-43^24^44', [16777216, 4294967295, 0, 0]]]
+TRIAL {"seed": 6757788720643707843, "order": ["resident", "host"], "resident": 4.082950871999969, "host": 29.450430927999946, "stepped": 4.08866263799996, "solved_by_turn": [0, 113, 389, 55], "exhausted": 467, "attempts": 3481, "same_as_previous": 204, "feedback_control": {"seed": 6757788720643707843, "changed_lanes": 1024, "compared_lanes": 1024, "only_real": 557, "only_control": 0, "both": 0, "neither": 467}, "equal": true}
+TIME 15497160892943421945 host 29.59762569899999
+TIME 15497160892943421945 resident 4.075969440999984
+repair 3 old -59^88*21-26*92^73-23+60 [['^10-10+10-26*92^92+92-92', [0, 0, 370841358, 3562400572]], ['^13-25-67-26*92*92+85-34', [0, 0, 370841358, 37088299]], ['^13-25-67-26*92*54+85-34', [16777216, 4294967295, 0, 0]]]
+TRIAL {"seed": 15497160892943421945, "order": ["host", "resident"], "host": 29.59762569899999, "resident": 4.075969440999984, "stepped": 4.0702799569999115, "solved_by_turn": [0, 130, 395, 59], "exhausted": 440, "attempts": 3441, "same_as_previous": 172, "feedback_control": {"seed": 15497160892943421945, "changed_lanes": 1024, "compared_lanes": 1024, "only_real": 584, "only_control": 0, "both": 0, "neither": 440}, "equal": true}
+TIME 12902300114280301138 resident 4.085493206000024
+TIME 12902300114280301138 host 29.78118658400001
+repair 0 old *62*29^82*24+84^71+68-51 [['*62+62*62+62+84-84^84*84', [0, 0, 1411587623, 374671048]], ['*62+19*90+28+84-47^45*90', [0, 0, 1411587623, 1930979147]], ['*62+19*52+28+84-47^45*88', [16777216, 4294967295, 0, 0]]]
+TRIAL {"seed": 12902300114280301138, "order": ["resident", "host"], "resident": 4.085493206000024, "host": 29.78118658400001, "stepped": 4.088773239000034, "solved_by_turn": [0, 112, 399, 71], "exhausted": 442, "attempts": 3473, "same_as_previous": 149, "feedback_control": {"seed": 12902300114280301138, "changed_lanes": 1024, "compared_lanes": 1024, "only_real": 582, "only_control": 0, "both": 0, "neither": 442}, "equal": true}
+TIME 5850830455076846161 host 30.6109587709999
+TIME 5850830455076846161 resident 4.0850850759999275
+repair 1 old +29*97+73^24-90-12-74+72 [['^97+73+90^12-12*74^72^97', [0, 0, 822164755, 4170265869]], ['^94+16^91^24-90*10^77^57', [0, 0, 822164755, 3803789525]], ['^94+16^91^24-90*32^77^57', [16777216, 4294967295, 0, 0]]]
+TRIAL {"seed": 5850830455076846161, "order": ["host", "resident"], "host": 30.6109587709999, "resident": 4.0850850759999275, "stepped": 4.0785006950000025, "solved_by_turn": [0, 107, 373, 62], "exhausted": 482, "attempts": 3509, "same_as_previous": 194, "feedback_control": {"seed": 5850830455076846161, "changed_lanes": 1024, "compared_lanes": 1024, "only_real": 542, "only_control": 0, "both": 0, "neither": 482}, "equal": true}
+TIME 4436394870609344066 resident 4.082733653999981
+TIME 4436394870609344066 host 30.159411509999927
+repair 0 old +90-28*16-12^98*96+68+85 [['+90+16-12+96^98+68^68*96', [0, 0, 1091633256, 3491155756]], ['+90+55-15+57^98+67^79*32', [0, 0, 1091633256, 4029398058]], ['+90+55-15+57^98+67^79*30', [16777216, 4294967295, 0, 0]]]
+TRIAL {"seed": 4436394870609344066, "order": ["resident", "host"], "resident": 4.082733653999981, "host": 30.159411509999927, "stepped": 4.098594651999974, "solved_by_turn": [0, 105, 384, 58], "exhausted": 477, "attempts": 3502, "same_as_previous": 204, "feedback_control": {"seed": 4436394870609344066, "changed_lanes": 1024, "compared_lanes": 1024, "only_real": 547, "only_control": 0, "both": 0, "neither": 477}, "equal": true}
+TIME 16885383490846531239 host 30.183793632999937
+TIME 16885383490846531239 resident 4.0881830209999634
+repair 2 old +13*35^75*43-89^83*50^72 [['+13+22-22+22-89+89+89+89', [0, 0, 3720970385, 2285143137]], ['+13+57-15+44-89+34+80+68', [16777216, 4294967295, 0, 0]]]
+TRIAL {"seed": 16885383490846531239, "order": ["host", "resident"], "host": 30.183793632999937, "resident": 4.0881830209999634, "stepped": 4.074289051999926, "solved_by_turn": [0, 121, 367, 46], "exhausted": 490, "attempts": 3487, "same_as_previous": 196, "feedback_control": {"seed": 16885383490846531239, "changed_lanes": 1024, "compared_lanes": 1024, "only_real": 534, "only_control": 0, "both": 0, "neither": 490}, "equal": true}
+TIME 4066359941767898588 resident 4.080293543999915
+TIME 4066359941767898588 host 29.41919072099995
+repair 0 old ^71^22^72*73+65*51-65^99 [['^71-71+71-72+65^65^65-65', [0, 0, 2369490183, 76883076]], ['^71-11+14-10+65^31^27-46', [16777216, 4294967295, 0, 0]]]
+TRIAL {"seed": 4066359941767898588, "order": ["resident", "host"], "resident": 4.080293543999915, "host": 29.41919072099995, "stepped": 4.092655869000055, "solved_by_turn": [0, 118, 399, 51], "exhausted": 456, "attempts": 3461, "same_as_previous": 182, "feedback_control": {"seed": 4066359941767898588, "changed_lanes": 1024, "compared_lanes": 1024, "only_real": 568, "only_control": 0, "both": 0, "neither": 456}, "equal": true}
+TIME 16214130865750214912 host 29.889082378000012
+TIME 16214130865750214912 resident 4.103323282000019
+repair 2 old -25+91^60^51+54-32^63*88 [['-25-25*25*25+54^54-54+54', [0, 0, 2512481173, 3382244817]], ['+25-99*25*25+54^76-76+87', [0, 0, 2512481173, 2743608800]], ['-25-99*87*34+54^76-76+87', [16777216, 4294967295, 0, 0]]]
+TRIAL {"seed": 16214130865750214912, "order": ["host", "resident"], "host": 29.889082378000012, "resident": 4.103323282000019, "stepped": 4.077917193999838, "solved_by_turn": [0, 108, 382, 57], "exhausted": 477, "attempts": 3498, "same_as_previous": 190, "feedback_control": {"seed": 16214130865750214912, "changed_lanes": 1024, "compared_lanes": 1024, "only_real": 547, "only_control": 0, "both": 0, "neither": 477}, "equal": true}
+TIME 7405309028086306968 resident 4.081016756000054
+TIME 7405309028086306968 host 29.784139717000016
+repair 1 old *28+11-86^96-91-68+15^87 [['^10*10^10^96-91+15*10-68', [0, 0, 783004079, 2812461329]], ['^71*71^97^96-91+53*53-23', [0, 0, 783004079, 3930250888]], ['^71*81^97^96-91+53*74-23', [16777216, 4294967295, 0, 0]]]
+TRIAL {"seed": 7405309028086306968, "order": ["resident", "host"], "resident": 4.081016756000054, "host": 29.784139717000016, "stepped": 4.088108691999878, "solved_by_turn": [0, 122, 377, 61], "exhausted": 464, "attempts": 3475, "same_as_previous": 175, "feedback_control": {"seed": 7405309028086306968, "changed_lanes": 1024, "compared_lanes": 1024, "only_real": 560, "only_control": 0, "both": 0, "neither": 464}, "equal": true}
+TIME 9582800413355420131 host 30.14562495999985
+TIME 9582800413355420131 resident 4.079711053999972
+repair 0 old *19*31^75^89^12^41*48-30 [['+19-19-10^89*12-10-30-30', [0, 0, 2569625573, 1126061003]], ['+88-77-94^89*89-48-58-30', [0, 0, 2569625573, 3997286499]], ['+88-77-94^89*38-48-58-30', [16777216, 4294967295, 0, 0]]]
+TRIAL {"seed": 9582800413355420131, "order": ["host", "resident"], "host": 30.14562495999985, "resident": 4.079711053999972, "stepped": 4.072856055999864, "solved_by_turn": [0, 106, 376, 61], "exhausted": 481, "attempts": 3508, "same_as_previous": 196, "feedback_control": {"seed": 9582800413355420131, "changed_lanes": 1024, "compared_lanes": 1024, "only_real": 543, "only_control": 0, "both": 0, "neither": 481}, "equal": true}
+TIME 544622758550496099 resident 4.077491517999988
+TIME 544622758550496099 host 29.414302325000108
+repair 0 old ^37^97-45^99+86^15+77-15 [['^37*37^37*37+86*37*37*37', [0, 0, 3105847083, 2850778511]], ['^37*10^32*10+86*10*10*10', [0, 0, 3105847083, 1216156115]], ['^37*50^32*17+86*43*55*78', [16777216, 4294967295, 0, 0]]]
+TRIAL {"seed": 544622758550496099, "order": ["resident", "host"], "resident": 4.077491517999988, "host": 29.414302325000108, "stepped": 4.083055082000101, "solved_by_turn": [0, 107, 416, 56], "exhausted": 445, "attempts": 3466, "same_as_previous": 164, "feedback_control": {"seed": 544622758550496099, "changed_lanes": 1024, "compared_lanes": 1024, "only_real": 579, "only_control": 0, "both": 0, "neither": 445}, "equal": true}
+TIME 1163479945628200683 host 30.050944942000115
+TIME 1163479945628200683 resident 4.075757542000019
+repair 0 old ^70*55^72^36+84-89^70-49 [['^55^70*55+55+84^70+55+84', [0, 0, 1703240192, 3121203748]], ['^70^85*10+32+84^31+90+43', [0, 0, 1703240192, 2776978171]], ['^70^85*24+32+84^31+90+43', [16777216, 4294967295, 0, 0]]]
+TRIAL {"seed": 1163479945628200683, "order": ["host", "resident"], "host": 30.050944942000115, "resident": 4.075757542000019, "stepped": 4.074049797000043, "solved_by_turn": [0, 103, 398, 51], "exhausted": 472, "attempts": 3492, "same_as_previous": 185, "feedback_control": {"seed": 1163479945628200683, "changed_lanes": 1024, "compared_lanes": 1024, "only_real": 552, "only_control": 0, "both": 0, "neither": 472}, "equal": true}
+TIME 13678994159104172775 resident 4.0804058720000285
+TIME 13678994159104172775 host 30.403040737000083
+repair 1 old *91+44+95-10*66^93+20*90 [['+20^20^20-10-10+44*95*90', [0, 0, 141439702, 588388922]], ['-57^51^63-10-74+41*10*90', [0, 0, 141439702, 1543975858]], ['-57^51^63-10-74+41*12*90', [16777216, 4294967295, 0, 0]]]
+TRIAL {"seed": 13678994159104172775, "order": ["resident", "host"], "resident": 4.0804058720000285, "host": 30.403040737000083, "stepped": 4.092464473000064, "solved_by_turn": [0, 109, 372, 51], "exhausted": 492, "attempts": 3506, "same_as_previous": 183, "feedback_control": {"seed": 13678994159104172775, "changed_lanes": 1024, "compared_lanes": 1024, "only_real": 532, "only_control": 0, "both": 0, "neither": 492}, "equal": true}
+TIME 4527253776458612309 host 30.997772368999904
+TIME 4527253776458612309 resident 4.087534235000021
+repair 0 old -66+65+37*54^94*16+25-75 [['+66^65*37*54^94-75^25^25', [0, 0, 284984505, 3145599704]], ['+74^21*10*54^94-62^91^78', [0, 0, 284984505, 3506166236]], ['+74^21*23*54^94-62^91^78', [16777216, 4294967295, 0, 0]]]
+TRIAL {"seed": 4527253776458612309, "order": ["host", "resident"], "host": 30.997772368999904, "resident": 4.087534235000021, "stepped": 4.078029887999946, "solved_by_turn": [0, 87, 384, 60], "exhausted": 493, "attempts": 3538, "same_as_previous": 186, "feedback_control": {"seed": 4527253776458612309, "changed_lanes": 1024, "compared_lanes": 1024, "only_real": 531, "only_control": 0, "both": 0, "neither": 493}, "equal": true}
+PANEL {'p95': 4.093599539000024, 'worst': 4.103323282000019, 'speedup': 7.342345756747989, 'stepped_ratio': 1.0003396607235, 'net_feedback': 11048, 'post_feedback': 11048}

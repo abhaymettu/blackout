@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Blackout · Measured rollout times</title>
+<style>
+body{margin:0;color:var(--foreground, #23272d);font:14px/1.45 var(--font-sans, system-ui);font-variant-numeric:tabular-nums}
+button{font:inherit;border-radius:var(--radius,7px);border:1px solid var(--border,#bbb);color:inherit;background:transparent;padding:6px 11px;cursor:pointer}
+button[aria-pressed=true]{color:var(--background,#fff);background:var(--foreground,#1c2427);border-color:transparent}
+button:focus-visible{outline:2px solid #56b4e9;outline-offset:2px}
+#buttons{display:flex;flex-wrap:wrap;gap:6px}
+#buttons button{font-size:13px;flex:auto;padding-inline:5px}
+strong{font-weight:600}
+#finding{margin:14px 0 1px;font-size:16px}
+.note{color:var(--muted-foreground,#5d6469);font-size:13px}
+#chart{margin:14px 0 6px;display:grid;grid-template-columns:max-content 1fr max-content;align-items:center;gap:9px 12px}
+.track{background:var(--secondary,#eeeff1);height:18px;border-radius:3px}
+.bar{border-radius:3px;height:100%;min-width:2px}
+.value{font:13px var(--font-mono,monospace);text-align:right}
+#chart .resident{background:#0072b2}
+#chart .stepped{background:repeating-linear-gradient(-45deg,#0072b2 0,#0072b2 3px,#b8e6fa 3px,#b8e6fa 5px)}
+#chart .host{background:#e69f00}
+#detail{margin:10px 0 16px}
+#demo{border-top:1px solid var(--border,#bbb);padding-top:12px}
+#tape{display:grid;grid-template-columns:max-content 1fr;gap:4px 12px;align-items:baseline;margin-top:10px;font-size:13px}
+#controls{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+#play{font-size:13px;padding:3px 10px}
+@media(max-width:440px){#chart,#tape{font-size:12px;column-gap:7px}.value,#buttons button{font-size:12px}#finding{font-size:15px}}
+</style>
+<div role="group" aria-label="Hardware and test domain" id="buttons"></div>
+<div id="finding" aria-live="polite"></div>
+<div class="note" id="caption"></div>
+<div id="chart"></div>
+<div class="note">Mean seconds per 1,024 trajectories across 20 matched batches. Shorter is faster.</div>
+<div id="detail"></div>
+<section id="demo">
+  <div id="controls"><strong id="title"></strong><button id="play">Replay timing</button></div>
+  <div id="tape"></div>
+</section>
+<script>
+const records=/*DATA*/[];
+const $=id=>document.getElementById(id);
+function node(parent,tag,text,style=''){
+  const n=document.createElement(tag);
+  n.className=style;n.textContent=text;parent.appendChild(n);return n;
+}
+let timers=[];
+function show(record){
+  timers.forEach(clearTimeout);timers=[];
+  for(const [i,b] of Array.from($('buttons').children).entries())
+    b.setAttribute('aria-pressed',String(records[i]===record));
+  const s=record,ratio=s.speedup.toFixed(2);
+  const label=s.speedup>=5&&s.p95<=10?'Both targets met':s.speedup<5?'Below 5× target':'Over 10 s target';
+  $('finding').replaceChildren();
+  node($('finding'),'strong',ratio+'× vs CPU Wasmtime · '+s.p95.toFixed(2)+' s p95');
+  $('caption').textContent=label+' · '+s.cpu+' CPU workers · same GPU policy in each run';
+  $('chart').replaceChildren();
+  const max=Math.max(...s.seconds);
+  ['One CUDA Graph','Host steps GPU','Host + Wasmtime'].forEach((name,i)=>{
+    node($('chart'),'div',name);const track=node($('chart'),'div','','track');
+    node(track,'div','','bar '+['resident','stepped','host'][i]).style.width=(s.seconds[i]/max*100)+'%';
+    node($('chart'),'div',s.seconds[i].toFixed(3)+' s','value');
+  });
+  $('detail').textContent=s.solved.toLocaleString('en-US')+' of 20,480 solved. Slowest graph batch took '+s.worst.toFixed(4)+' s on seed '+s.seed+'.';
+  $('demo').hidden=!s.proof;
+  if(!s.proof)return;
+  $('title').textContent='Recorded suspension · seed '+s.demoSeed;
+  $('tape').replaceChildren();
+  const rows=s.proof.map(([sec,line])=>[node($('tape'),'div',sec.toFixed(3)+' s','value'),node($('tape'),'div',line)]);
+  $('play').textContent='Replay timing';
+  $('play').onclick=()=>{
+    timers.forEach(clearTimeout);timers=[];
+    $('play').textContent='Restart';
+    for(const [i,row] of rows.entries()){
+      row.forEach(n=>n.style.visibility='hidden');
+      timers.push(setTimeout(()=>{
+        row.forEach(n=>n.style.visibility='visible');
+        if(i===rows.length-1)$('play').textContent='Replay timing';
+      },1000*s.proof[i][0]));
+    }
+  };
+}
+for(const r of records)node($('buttons'),'button',r.title).onclick=()=>show(r);
+show(records[0]);
+</script>
+</html>

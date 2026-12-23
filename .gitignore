@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.so
+*.o
+*.pt
+*.safetensors
+*.bin
+target/
+runs/
+.venv/
+.env

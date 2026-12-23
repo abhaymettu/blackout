@@ -1,0 +1,99 @@
+{
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "cc": [
+    12,
+    0
+  ],
+  "cpu": 48,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cpu_limit": "max 100000",
+  "rayon": "48",
+  "memory": 101974081536,
+  "kv_bytes": 2202009600,
+  "positions": 175,
+  "gpu": "name, uuid, driver_version, memory.total [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], power.limit [W]\nNVIDIA RTX PRO 6000 Blackwell Server Edition, GPU-46946d45-aa34-eff5-cbef-d95438c7cb05, 580.82.07, 97887 MiB, 2385 MHz, 12481 MHz, 600.00 W\n",
+  "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:58:59_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0\n",
+  "kind": 23,
+  "witness": false,
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "n": 1024,
+  "bits": 27,
+  "model": "f9523886352217ded3aeeef552b381af79d568c6d49a4b9e423288cea56b0a44",
+  "turns": 4,
+  "temp": 0.65,
+  "topologies": {
+    "resident": {
+      "nodes": 26000,
+      "kernels": 26000,
+      "memsets": 0
+    },
+    "policy0": {
+      "nodes": 6496,
+      "kernels": 6496,
+      "memsets": 0
+    },
+    "env0": {
+      "nodes": 4,
+      "kernels": 4,
+      "memsets": 0
+    },
+    "policy1": {
+      "nodes": 6496,
+      "kernels": 6496,
+      "memsets": 0
+    },
+    "env1": {
+      "nodes": 4,
+      "kernels": 4,
+      "memsets": 0
+    },
+    "policy2": {
+      "nodes": 6496,
+      "kernels": 6496,
+      "memsets": 0
+    },
+    "env2": {
+      "nodes": 4,
+      "kernels": 4,
+      "memsets": 0
+    },
+    "policy3": {
+      "nodes": 6496,
+      "kernels": 6496,
+      "memsets": 0
+    },
+    "env3": {
+      "nodes": 4,
+      "kernels": 4,
+      "memsets": 0
+    }
+  },
+  "cold_s": 7.719623268000021,
+  "peak_bytes": 6886147072,
+  "seeds": [
+    6559602864055590234,
+    10338037145209560962,
+    4336859872340865657,
+    6755664623492266155,
+    1172942769327267923,
+    4403907915598358937,
+    13756436297103187607,
+    1344664907570739958,
+    12811490611019887094,
+    6004669897048991378,
+    3900324184415887694,
+    16354048960102138903,
+    6019809839935431867,
+    3313793083793360116,
+    10927296772510794800,
+    18387684287080342363,
+    5332285710091136622,
+    6466505432156954637,
+    9305434094922417674,
+    18128867060962658863
+  ],
+  "panel": true,
+  "host_warmup_s": 27.262832628000012,
+  "setup_s": 34.98266154600003
+}

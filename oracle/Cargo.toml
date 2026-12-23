@@ -1,0 +1,17 @@
+[package]
+name = "blackout"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+rayon = "1.12"
+wasm-encoder = { version = "0.264", default-features = false, features = ["std"] }
+wasmparser = { version = "0.264", default-features = false, features = ["std", "validate"] }
+wasmtime = { version = "52", default-features = false, features = ["std", "runtime", "cranelift"] }
+
+[profile.release]
+strip = "debuginfo"

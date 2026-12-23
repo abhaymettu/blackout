@@ -1,0 +1,94 @@
+{
+  "device": "NVIDIA A100-SXM4-80GB",
+  "cc": [
+    8,
+    0
+  ],
+  "cpu": 12,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "cpu_limit": "max 100000",
+  "rayon": "12",
+  "memory": 85094825984,
+  "kv_bytes": 2202009600,
+  "positions": 175,
+  "gpu": "name, uuid, driver_version, memory.total [MiB], clocks.current.sm [MHz], clocks.current.memory [MHz], power.limit [W]\nNVIDIA A100-SXM4-80GB, GPU-85154190-fa3d-78db-600c-b49602498e12, 580.82.07, 81920 MiB, 1395 MHz, 1593 MHz, 400.00 W\n",
+  "nvcc": "nvcc: NVIDIA (R) Cuda compiler driver\nCopyright (c) 2005-2025 NVIDIA Corporation\nBuilt on Wed_Aug_20_01:58:59_PM_PDT_2025\nCuda compilation tools, release 13.0, V13.0.88\nBuild cuda_13.0.r13.0/compiler.36424714_0\n",
+  "kind": 23,
+  "witness": true,
+  "torch": "2.14.1+cu130",
+  "cuda": "13.0",
+  "n": 1024,
+  "bits": 24,
+  "model": "f9523886352217ded3aeeef552b381af79d568c6d49a4b9e423288cea56b0a44",
+  "turns": 4,
+  "temp": 0.65,
+  "topologies": {
+    "resident": {
+      "nodes": 26005,
+      "kernels": 26005,
+      "memsets": 0
+    },
+    "policy0": {
+      "nodes": 6496,
+      "kernels": 6496,
+      "memsets": 0
+    },
+    "env0": {
+      "nodes": 5,
+      "kernels": 5,
+      "memsets": 0
+    },
+    "policy1": {
+      "nodes": 6496,
+      "kernels": 6496,
+      "memsets": 0
+    },
+    "env1": {
+      "nodes": 5,
+      "kernels": 5,
+      "memsets": 0
+    },
+    "policy2": {
+      "nodes": 6496,
+      "kernels": 6496,
+      "memsets": 0
+    },
+    "env2": {
+      "nodes": 5,
+      "kernels": 5,
+      "memsets": 0
+    },
+    "policy3": {
+      "nodes": 6496,
+      "kernels": 6496,
+      "memsets": 0
+    },
+    "env3": {
+      "nodes": 5,
+      "kernels": 5,
+      "memsets": 0
+    }
+  },
+  "cold_s": 15.013002505999992,
+  "peak_bytes": 6861308928,
+  "seeds": [
+    12161
+  ],
+  "panel": false,
+  "host_warmup_s": 29.64990012199999,
+  "profile": {
+    "policy_ms": [
+      980.1615600585938,
+      899.5502319335938,
+      896.11572265625,
+      885.6790771484375
+    ],
+    "verify_and_feedback_ms": [
+      67.78368377685547,
+      67.89222717285156,
+      59.37254333496094,
+      35.59423828125
+    ]
+  },
+  "setup_s": 48.74380203800001
+}
